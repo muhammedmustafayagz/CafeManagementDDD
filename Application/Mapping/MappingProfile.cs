@@ -180,6 +180,22 @@ namespace Application.Mapping
 
             CreateMap<Table, TableListDto>()
                 .ReverseMap();
+            // 
+            CreateMap<Role ,  RoleDto>() .ReverseMap();
+            //    userroel
+            CreateMap<UserRole, UserRoleDto>()
+               .ForMember(
+                   dest => dest.UserName,
+                   opt => opt.MapFrom(
+                       src => src.User.UserName))
+
+               .ForMember(
+                   dest => dest.RoleName,
+                   opt => opt.MapFrom(
+                       src => src.Role.Name));
+
+
+            CreateMap<UserRoleDto, UserRole>();
         }
     }
 }

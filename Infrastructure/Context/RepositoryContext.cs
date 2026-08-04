@@ -22,6 +22,9 @@ namespace Infrastructure.Context
         public DbSet<Stocks> Stocks { get; set; }
         public DbSet<Table> Table { get; set; }
         public DbSet<Reservation> Reservation { get; set; }
+        public DbSet<User> User { get; set; }
+        public DbSet<Role> Role { get; set; }
+        public DbSet<UserRole> UserRole { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -142,6 +145,25 @@ namespace Infrastructure.Context
             modelBuilder.Entity<Recipes>()
                 .Property(x => x.Quantity)
                 .HasPrecision(18, 3);
+
+            modelBuilder.Entity<UserRole>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+
+
+                entity.HasOne(x => x.User)
+                    .WithMany()
+                    .HasForeignKey(x => x.User_Id)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+
+
+                entity.HasOne(x => x.Role)
+                    .WithMany()
+                    .HasForeignKey(x => x.Role_Id)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
 
         }
 

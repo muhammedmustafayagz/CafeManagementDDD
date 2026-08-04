@@ -90,6 +90,24 @@ namespace Infrastructure.Repositories
             return await query.Where(x => !x.IsDeleted).ToListAsync();
         }
 
-        
+        public async Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>()
+                .Where(x => !x.IsDeleted)
+                .FirstOrDefaultAsync(predicate);
+        }
+        public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>()
+                .Where(x => !x.IsDeleted)
+                .AnyAsync(predicate);
+        }
+        public async Task<List<T>> FindAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _context.Set<T>()
+                .Where(x => !x.IsDeleted)
+                .Where(predicate)
+                .ToListAsync();
+        }
     }
 }

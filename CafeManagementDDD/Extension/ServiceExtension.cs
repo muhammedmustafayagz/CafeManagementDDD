@@ -3,6 +3,7 @@ using Application.Services;
 using Domain.InterfacesRepository;
 using Infrastructure.Repositories;
 using Infrastructure.UnitOfWorks;
+using AutoMapper;
 
 namespace CafeManagementDDD.Extension
 {
@@ -23,6 +24,9 @@ namespace CafeManagementDDD.Extension
             services.AddScoped<IReservationService, ReservationService>();
             services.AddScoped<IStockService, StockService>();
             services.AddScoped<ITableService, TableService>();
+            services.AddScoped<IAuthenticonService, AuthenticonService>();
+            services.AddScoped<IRoleService, RoleService>();
+            services.AddScoped<IUserRoleService, UserRoleService>();    
             services.AddAutoMapper(_ => { }, typeof(Application.Mapping.MappingProfile).Assembly);
 
 
